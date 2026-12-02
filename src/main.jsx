@@ -164,6 +164,45 @@ const software = [
   ["RDWorks", "Intermediate"],
 ];
 
+const experience = [
+  {
+    organization: "CARE AICET Idea Lab",
+    role: "Mechanical Design & Product Development Intern",
+    date: "Jun 2026 – Present",
+    bullets: [
+      "Develop CAD models, simulation outputs and technical documentation for prototype programs.",
+      "Support mechanical design and testing for Mechanical Mobber, Kerb Cleaner and an Automatic Toothpaste Dispensing Brush.",
+    ],
+    tools: "SolidWorks · AutoCAD · RDWorks · Bambu Studio",
+  },
+  {
+    organization: "TryCAE Industrial Engineering",
+    role: "Mechanical Design Intern",
+    date: "Jun 2025",
+    bullets: [
+      "Created 3D models of mechanical components and parts using SolidWorks.",
+    ],
+    tools: "SolidWorks",
+  },
+  {
+    organization: "National Institute of Technology Tiruchirappalli",
+    role: "Research Intern",
+    date: "May – Aug 2024",
+    bullets: [
+      "Prepared materials and supported fabrication and experiments for PCM-integrated roofing tiles.",
+      "Evaluated thermal performance of phase-change-material roofing tile prototypes.",
+    ],
+    tools: "Materials preparation · Fabrication · Experimental testing",
+  },
+];
+
+const patents = [
+  ["Smart Composite Table Tennis Racket", "Modified composite blade geometry for topspin training."],
+  ["Mechanical Agricultural Weeder", "Star-anise-inspired biomimetic blade for improved weeding efficiency."],
+  ["Pedal-Powered Watercraft", "Pedal-powered craft for collecting and removing floating waste."],
+  ["Slam Dunk Bin", "Basketball-inspired bin encouraging proper waste disposal."],
+];
+
 const workflow = [
   "Individual component modelling",
   "Assembly creation and positioning",
@@ -321,6 +360,7 @@ function App() {
             {[
               ["About", "#about"],
               ["Expertise", "#expertise"],
+              ["Experience", "#experience"],
               ["Selected work", "#projects"],
               ["Tools", "#tools"],
               ["Certificates", "#certificates"],
@@ -365,8 +405,8 @@ function App() {
               <div className="visual-orbit orbit-two" />
               <img
                 className="hero-project-image"
-                src={assetUrl("projects/piston-crankshaft.webp")}
-                alt="Vivin Lenin O's piston and crankshaft assembly CAD model"
+                src={assetUrl("animated-inline-engine-piston-cycle.gif")}
+                alt="Animated inline engine piston cycle"
               />
               <div className="visual-caption">
                 <span className="caption-dot" />
@@ -496,6 +536,50 @@ function App() {
                   <p>{step}</p>
                   <ArrowIcon diagonal />
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="experience-section section-pad" id="experience">
+          <div className="container">
+            <SectionHeading eyebrow="EXPERIENCE" title="Design work in practice">
+              Internships and research experience across product development, CAD and thermal materials.
+            </SectionHeading>
+            <div className="experience-list">
+              {experience.map((item, index) => (
+                <article className="experience-item" key={item.organization}>
+                  <span className="experience-index">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="experience-main">
+                    <div className="experience-title-row">
+                      <div>
+                        <h3>{item.organization}</h3>
+                        <p className="experience-role">{item.role}</p>
+                      </div>
+                      <span className="experience-date">{item.date}</span>
+                    </div>
+                    <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                    <p className="experience-tools"><span>FOCUS</span>{item.tools}</p>
+                  </div>
+                  <ArrowIcon diagonal className="experience-arrow" />
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="innovation-section section-pad" id="innovations">
+          <div className="container">
+            <SectionHeading eyebrow="PATENTS" title="Designing practical ideas">
+              Patent concepts spanning sports, agriculture, marine waste collection and public waste disposal.
+            </SectionHeading>
+            <div className="innovation-grid">
+              {patents.map(([title, description], index) => (
+                <article className="innovation-card" key={title}>
+                  <div className="innovation-mark"><span>{String(index + 1).padStart(2, "0")} / PATENT</span><ArrowIcon diagonal /></div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
               ))}
             </div>
           </div>

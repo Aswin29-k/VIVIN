@@ -58,6 +58,7 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .hero-copy { position: relative; z-index: 2; padding: 40px 0 30px; }
 .availability { display: flex; align-items: center; gap: 10px; color: #9eafb4; font-size: 9px; margin-bottom: 39px; }
 .availability > span, .caption-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; background: var(--gold); box-shadow: 0 0 12px rgba(215,173,98,.7); }
+.availability > span { animation: statusPulse 2.4s ease-in-out infinite; }
 .hero-kicker { color: var(--gold); font-size: 10px; margin: 0 0 16px; }
 .hero-kicker span { color: #77868d; padding-inline: 5px; }
 .hero h1 { font-size: clamp(56px, 7.3vw, 94px); letter-spacing: -.085em; line-height: .96; margin: 0 0 27px; font-weight: 500; white-space: nowrap; }
@@ -87,10 +88,23 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .visual-orbit { position: absolute; border: 1px solid rgba(214, 170, 89, .17); border-radius: 50%; transform: rotate(-24deg); }
 .orbit-one { width: 480px; height: 170px; }
 .orbit-two { width: 530px; height: 255px; transform: rotate(30deg); border-color: rgba(191,211,211,.1); }
+.orbit-one { animation: orbitDrift 48s linear infinite; }
+.orbit-two { animation: orbitDriftReverse 64s linear infinite; }
 .hero-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 0 0 20px; font-size: 8px; color: #74838a; }
 .hero-bottom a { color: #a7b3b6; }
 .hero-bottom a span { color: var(--gold); padding-left: 8px; font-size: 14px; }
 @keyframes cadFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes heroImageFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes orbitDrift { to { transform: rotate(336deg); } }
+@keyframes orbitDriftReverse { to { transform: rotate(390deg); } }
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(215,173,98,.38); }
+  50% { box-shadow: 0 0 16px rgba(215,173,98,.9); }
+}
+@keyframes itemReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .intro-section { background: #e7e9e5; color: #15212a; }
 .intro-grid { display: grid; grid-template-columns: 1fr 2.3fr .8fr; gap: 50px; align-items: start; }
@@ -128,6 +142,9 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .experience-list { border-top: 1px solid var(--line); }
 .experience-item { display: grid; grid-template-columns: 60px 1fr 25px; gap: 25px; padding: 29px 4px 30px 0; border-bottom: 1px solid var(--line); transition: padding .25s ease, background .25s ease; }
 .experience-item:hover { padding-left: 8px; background: linear-gradient(90deg, rgba(215,173,98,.035), transparent 72%); }
+.scroll-reveal.is-visible .experience-item { animation: itemReveal .55s both; }
+.scroll-reveal.is-visible .experience-item:nth-child(2) { animation-delay: .1s; }
+.scroll-reveal.is-visible .experience-item:nth-child(3) { animation-delay: .2s; }
 .experience-index { color: var(--gold); font-family: var(--mono); font-size: 10px; padding-top: 5px; }
 .experience-title-row { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
 .experience-title-row h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.035em; }
@@ -167,9 +184,13 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .innovation-section .eyebrow { color: #936f35; }
 .innovation-section .section-heading-note { color: #697678; }
 .innovation-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(25, 43, 51, .2); border-bottom: 1px solid rgba(25, 43, 51, .2); }
-.innovation-card { min-height: 205px; padding: 21px 22px 25px; border-right: 1px solid rgba(25,43,51,.16); transition: background .25s ease; }
+.innovation-card { min-height: 205px; padding: 21px 22px 25px; border-right: 1px solid rgba(25,43,51,.16); transition: background .25s ease, transform .25s ease; }
 .innovation-card:first-child { border-left: 1px solid rgba(25,43,51,.16); }
-.innovation-card:hover { background: rgba(211, 181, 126, .11); }
+.innovation-card:hover { background: rgba(211, 181, 126, .11); transform: translateY(-4px); }
+.scroll-reveal.is-visible .innovation-card { animation: itemReveal .55s both; }
+.scroll-reveal.is-visible .innovation-card:nth-child(2) { animation-delay: .1s; }
+.scroll-reveal.is-visible .innovation-card:nth-child(3) { animation-delay: .2s; }
+.scroll-reveal.is-visible .innovation-card:nth-child(4) { animation-delay: .3s; }
 .innovation-mark { display: flex; justify-content: space-between; align-items: center; color: #a0814b; font-family: var(--mono); font-size: 9px; }
 .innovation-mark .arrow-icon { width: 14px; height: 14px; }
 .innovation-card h3 { max-width: 240px; color: #1c2a32; font-size: 16px; line-height: 1.45; letter-spacing: -.04em; margin: 30px 0 9px; }
@@ -356,7 +377,8 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 
 .hero-subtitle { margin: 12px 0 0; color: #819198; font-size: 10px; letter-spacing: .04em; }
 .hero-subtitle span { color: var(--gold); padding-inline: 5px; }
-.hero-project-image { position: relative; z-index: 1; width: min(94%, 560px); height: 410px; padding: 18px; object-fit: contain; background: #d7dbe0; border: 1px solid rgba(220,232,235,.16); box-shadow: 0 24px 58px rgba(0,0,0,.26); }
+.hero-project-image { position: relative; z-index: 1; width: min(94%, 560px); height: 410px; padding: 18px; object-fit: contain; background: #d7dbe0; border: 1px solid rgba(220,232,235,.16); box-shadow: 0 24px 58px rgba(0,0,0,.26); image-rendering: auto; }
+.hero-project-image { animation: heroImageFloat 7s ease-in-out infinite; }
 .hero-visual::before { z-index: 0; }
 .visual-topline, .visual-caption, .visual-index { z-index: 2; }
 .hero-visual .visual-topline { top: 28px; left: 34px; right: 34px; color: #44535a; }
@@ -377,6 +399,12 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .project-visual::after { background: linear-gradient(180deg, rgba(6,14,20,.06), transparent 35%, rgba(6,14,20,.13)); }
 .project-visual img { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; padding: 25px 19px; object-fit: contain; background: #dfe2e6; transition: transform .35s ease; }
 .project-card:hover .project-visual img { transform: scale(1.035); }
+.scroll-reveal.is-visible .project-card { animation: itemReveal .55s both; }
+.scroll-reveal.is-visible .project-card:nth-child(2) { animation-delay: .08s; }
+.scroll-reveal.is-visible .project-card:nth-child(3) { animation-delay: .16s; }
+.scroll-reveal.is-visible .project-card:nth-child(4) { animation-delay: .24s; }
+.scroll-reveal.is-visible .project-card:nth-child(5) { animation-delay: .32s; }
+.scroll-reveal.is-visible .project-card:nth-child(6) { animation-delay: .4s; }
 .project-number { color: #805c26; }
 .project-number span { color: #65747a; }
 .visual-type { padding: 5px 7px; color: #39464b; background: rgba(237,239,241,.87); font-size: 6px; }
@@ -390,7 +418,9 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .workflow-intro h2 { margin: 15px 0 16px; font-size: clamp(38px, 5vw, 58px); line-height: 1.07; letter-spacing: -.07em; font-weight: 500; }
 .workflow-intro > p { max-width: 390px; color: #94a3a8; font-size: 11px; line-height: 1.9; }
 .workflow-list { border-top: 1px solid var(--line); }
-.workflow-row { min-height: 59px; display: grid; grid-template-columns: 38px 1fr 16px; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); }
+.workflow-row { min-height: 59px; display: grid; grid-template-columns: 38px 1fr 16px; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); transition: padding .22s ease, background .22s ease; }
+.workflow-row:hover { padding-inline: 8px; background: rgba(215,173,98,.04); }
+.workflow-row:hover .arrow-icon { color: var(--gold-light); transform: translate(2px, -2px); }
 .workflow-row > span { color: var(--gold); font-family: var(--mono); font-size: 8px; }
 .workflow-row p { margin: 0; color: #d4dddd; font-size: 11px; }
 .workflow-row .arrow-icon { width: 13px; height: 13px; color: #73848a; }

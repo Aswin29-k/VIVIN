@@ -5,33 +5,37 @@ const add = (text, style = "body") => rows.push({ text, style });
 
 add("VIVIN LENIN O.", "name");
 add("MECHANICAL DESIGN  |  3D CAD MODELLING  |  PRODUCT DEVELOPMENT");
-add("Tiruchirappalli, Tamil Nadu  |  vivinlenin.ociya2005@gmail.com");
+add("Trichy, Tamil Nadu  |  +91 8072519015  |  vivinlenin.ociya2005@gmail.com");
 add("linkedin.com/in/vivin-lenin-a49a70387");
 add("");
 add("PROFILE", "heading");
 add(
-  "Mechanical Engineering student interested in mechanical design, 3D modelling, product development and engineering visualization. Focused on detailed CAD models, assemblies, product enclosures and engineering drawings.",
+  "Mechanical Engineering graduate with a strong interest in mechanical design, 3D modelling, product development and engineering visualization. Experienced in converting concepts into detailed CAD models, assemblies, product enclosures and engineering drawings.",
 );
 add("");
-add("DESIGN EXPERTISE", "heading");
-add("3D part modelling · Mechanical assembly modelling · Product enclosure design · Mechanical fixture design · Sheet metal design · Exploded assembly views · Engineering drawings · Product visualization · Component detailing");
+add("EXPERIENCE", "heading");
+add("CARE AICET Idea Lab — Mechanical Design & Product Development Intern | Jun 2026–Present");
+add("Develop CAD models, simulation outputs and technical documentation for Mechanical Mobber, Kerb Cleaner and an Automatic Toothpaste Dispensing Brush.");
+add("National Institute of Technology Tiruchirappalli — Research Intern | May–Aug 2024");
+add("Supported PCM roofing tile material preparation, fabrication and thermal-performance experiments.");
+add("TryCAE Industrial Engineering — Mechanical Design Intern | Jun 2025");
+add("Created 3D mechanical component models using SolidWorks.");
 add("");
-add("SELECTED DESIGN WORK", "heading");
-add("Mechanical Fixture Design — Fixture assembly with supporting base, vertical members and connecting mechanical components.");
-add("Royal Tech Enclosure — Compact enclosure concept with external profile, internal housing geometry and component features.");
-add("Slam Dunk Bin — A basketball-themed dustbin uses a hoop and net to make waste disposal fun and encourage a clean area.");
-add("Table Tennis Racket Design — 3D racket blade and handle geometry.");
-add("Piston and Crankshaft Assembly — Piston, crankshaft and connected component arrangement.");
-add("Jaggery Grater — A compact, easy-to-clean mechanical grater safely shreds solid jaggery into fine, uniform pieces with minimal effort.");
+add("SELECTED PROJECTS", "heading");
+add("Multi-Size Bobbin Handling Mechanism — Modified SolidWorks forklift arm for handling multiple bobbin sizes without manual fork adjustment.");
+add("Silent Oscillator — Bladeless wind-energy prototype with piezoelectric elements, tested to a maximum output of 20 V.");
+add("Document Transport AGV — ESP8266 line-following prototype for automated document transport using Arduino IDE.");
 add("");
-add("CAD MODELLING & TECHNICAL DRAWINGS", "heading");
-add("Individual component modelling · Assembly creation and positioning · Exploded views · Orthographic views · Isometric visualization · Dimensioned engineering drawings · Design detailing");
+add("PUBLICATION & CREDENTIALS", "heading");
+add("SAE Technical Paper 2025-28-0112 — Characterization of Mechanical, Thermal, and Chemical Properties of Natural Fiber Composites: A Case Study of Bamboo Leaves and Coconut Leaves.");
+add("CSWP, Dassault Systèmes | Bajaj Manufacturing Systems, Bajaj Auto (2026)");
 add("");
-add("SOFTWARE & TOOLS", "heading");
-add("SolidWorks — Intermediate · AutoCAD — Intermediate · Fusion 360 — Basic · ANSYS Workbench — Basic · Bambu Studio — Intermediate · RDWorks — Intermediate");
+add("PATENTS", "heading");
+add("Smart Composite Table Tennis Racket · Mechanical Agricultural Weeder · Pedal-Powered Watercraft · Slam Dunk Bin");
 add("");
-add("DESIGN PHILOSOPHY", "heading");
-add("Design. Develop. Refine. Good mechanical design combines functionality, simplicity, manufacturability and visual clarity. Well-structured CAD models communicate design intent and support practical product development.");
+add("SKILLS & EDUCATION", "heading");
+add("SolidWorks (CSWP), AutoCAD, Fusion 360, Bambu Studio, RDWorks, Arduino IDE, ANSYS Workbench");
+add("B.E. Mechanical Engineering — CARE College of Engineering | 2026 | CGPA: 7.33/10");
 
 function wrap(text, maxLength = 112) {
   if (!text) return [""];
