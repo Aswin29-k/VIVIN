@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
-const email = "vivin.lenin.ociya2005@gmail.com";
+const email = "vivinlenin.ociya2005@gmail.com";
 const linkedin = "https://linkedin.com/in/vivin-lenin-a49a70387";
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
 
@@ -67,24 +67,24 @@ const projects = [
   },
   {
     number: "03",
-    title: "Mechanical Hopper Assembly",
-    category: "PRODUCT & MECHANICAL ASSEMBLY DESIGN",
+    title: "Slam Dunk Bin",
+    category: "PRODUCT DESIGN",
     summary:
-      "A hopper-style assembly model featuring a tapered housing, upper structural components and supporting elements.",
+      "A basketball-themed dustbin turns throwing away waste into a fun shot at the basket. Its hoop and net encourage people to keep the area clean while adding a playful touch.",
     focus: [
-      "Tapered housing geometry",
-      "Component positioning",
-      "Assembly visualization",
-      "Individual component modelling",
+      "Basketball-inspired product concept",
+      "Hoop and net integration",
+      "Encouraging responsible waste disposal",
+      "Playful product styling",
     ],
     images: [
       {
         src: assetUrl("projects/hopper-main.webp"),
-        alt: "Colored CAD visualization of the mechanical hopper assembly and support structure",
+        alt: "CAD visualization of a basketball-themed dustbin with a hoop and net",
       },
       {
         src: assetUrl("projects/hopper-side.webp"),
-        alt: "Alternate isometric CAD view of the tapered hopper assembly",
+        alt: "Alternate CAD view of the Slam Dunk Bin",
       },
     ],
   },
@@ -136,20 +136,20 @@ const projects = [
   },
   {
     number: "06",
-    title: "Sheet Metal Enclosure Design",
-    category: "INDUSTRIAL PRODUCT DESIGN",
+    title: "Jaggery Grater",
+    category: "MECHANICAL PRODUCT DESIGN",
     summary:
-      "A compact enclosure design developed with a structured housing, mounting features and multiple individual components.",
+      "A mechanical jaggery grater safely shreds solid jaggery into fine, uniform pieces with minimal manual effort. Its compact, easy-to-clean design supports quick and consistent preparation.",
     focus: [
-      "Enclosure geometry",
-      "Component integration",
-      "Mounting arrangements",
-      "Exploded assembly representation",
+      "Safe shredding of solid jaggery",
+      "Fine, uniform results with minimal effort",
+      "Compact and easy-to-clean design",
+      "Quick, consistent preparation",
     ],
     images: [
       {
         src: assetUrl("projects/sheet-metal-enclosure.webp"),
-        alt: "CAD assembly view of a compact sheet metal enclosure with mounting and internal features",
+        alt: "CAD assembly view of a mechanical jaggery grater",
       },
     ],
   },
@@ -439,6 +439,14 @@ function App() {
                 </article>
               ))}
             </div>
+            <a
+              className="button button-outline design-folder-link"
+              href="https://drive.google.com/drive/folders/18sXl-cLWnMh6lISozg1Fn4GiCxkghHn6"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View design portfolio <ArrowIcon diagonal />
+            </a>
           </div>
         </section>
 
@@ -497,7 +505,7 @@ function App() {
             </div>
             <a
               className="button button-gold certificate-link"
-              href="https://drive.google.com/drive/folders/1KGR_j10Psl1xatYrfBMTMJDTTAbWVvJn"
+              href="https://drive.google.com/drive/folders/14sIKSSoQNNibdLR43FsXoWjRT4_EBlR2"
               target="_blank"
               rel="noreferrer"
             >
