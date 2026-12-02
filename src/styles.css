@@ -29,8 +29,10 @@ button { color: inherit; }
 .container { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
 .section-shell { position: relative; }
 .section-pad { padding: 116px 0; }
+.scroll-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
 .eyebrow, .hero-kicker, .availability, .card-overline, .project-type, .experience-date,
-.experience-tools span, .publication-year, .cert-org, .contact-details a span, .form-heading,
+.experience-tools span, .publication-year, .cert-org, .contact-details a span,
 .hero-bottom, .footer-bottom, .visual-topline, .visual-caption, .visual-index, .visual-type,
 .intro-stat .stat-caption, .education-card .eyebrow {
   font-family: var(--mono); letter-spacing: .12em;
@@ -140,7 +142,7 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 
 .projects-section { background: #101d28; }
 .projects-section .section-heading-note { max-width: 380px; }
-.design-folder-link { margin-top: 24px; }
+.design-folder-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .note-marker { color: var(--gold); margin-right: 7px; font-size: 15px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .project-card { background: #121f2a; border: 1px solid rgba(191,210,211,.13); transition: transform .3s ease, border-color .3s ease; }
@@ -213,16 +215,11 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 .contact-details a { display: grid; grid-template-columns: 68px 1fr 15px; align-items: center; gap: 10px; color: #d1dada; font-size: 10px; }
 .contact-details a span { color: #819198; font-size: 7px; }
 .contact-details a .arrow-icon { color: var(--gold); width: 13px; height: 13px; }
-.contact-form { padding: 29px 32px 25px; }
-.form-heading { display: flex; justify-content: space-between; color: var(--gold); font-size: 8px; margin-bottom: 21px; }
-.form-heading span:last-child { font-size: 13px; }
-.contact-form label { display: block; margin: 15px 0 7px; color: #c6d0d1; font-size: 9px; }
-.contact-form input, .contact-form textarea { width: 100%; border: 1px solid rgba(196,214,215,.15); outline: none; border-radius: 0; background: rgba(4,13,20,.26); padding: 11px 12px; color: var(--white); font-size: 10px; resize: vertical; transition: border-color .2s ease; }
-.contact-form input::placeholder, .contact-form textarea::placeholder { color: #6e7e84; }
-.contact-form input:focus, .contact-form textarea:focus { border-color: rgba(215,173,98,.65); }
-.contact-form .button { width: 100%; margin-top: 17px; }
-.form-note, .form-status { color: #86969b; font-size: 8px; line-height: 1.6; margin: 12px 0 0; }
-.form-status { color: var(--gold-light); }
+.contact-phone { min-height: 270px; display: flex; flex-direction: column; justify-content: center; padding: 38px; }
+.contact-phone h3 { margin: 18px 0 16px; font-size: clamp(22px, 3vw, 30px); font-weight: 500; letter-spacing: -.04em; }
+.contact-phone > a { display: inline-flex; align-items: center; gap: 12px; color: var(--gold-light); font-family: var(--mono); font-size: clamp(16px, 2vw, 22px); transition: color .2s ease; }
+.contact-phone > a:hover { color: var(--gold); }
+.contact-phone > p { margin: 17px 0 0; color: #86969b; font-size: 10px; }
 
 .site-footer { background: #080f16; border-top: 1px solid var(--line); }
 .footer-main { min-height: 95px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -325,7 +322,7 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
   .credential-grid { grid-template-columns: 1fr; gap: 60px; }
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .contact-copy h2 { font-size: 60px; }
-  .contact-form { padding: 23px 20px; }
+  .contact-phone { min-height: 220px; padding: 26px 20px; }
   .footer-main { flex-wrap: wrap; padding: 23px 0; }
   .footer-main > p { order: 3; width: 100%; margin: 0; }
   .footer-bottom { gap: 12px; flex-wrap: wrap; padding: 13px 0; }
@@ -354,6 +351,7 @@ a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(3px, -2px);
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .scroll-reveal { opacity: 1; transform: none; }
 }
 
 .hero-subtitle { margin: 12px 0 0; color: #819198; font-size: 10px; letter-spacing: .04em; }

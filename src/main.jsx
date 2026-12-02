@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
@@ -270,20 +270,39 @@ function ProjectModal({ project, onClose }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
-  const [formStatus, setFormStatus] = useState("");
+
+  useEffect(() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      || !("IntersectionObserver" in window)
+    ) {
+      return undefined;
+    }
+
+    const sections = document.querySelectorAll("main > section");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    sections.forEach((section) => {
+      section.classList.add("scroll-reveal");
+      observer.observe(section);
+    });
+
+    return () => {
+      observer.disconnect();
+      sections.forEach((section) => {
+        section.classList.remove("scroll-reveal", "is-visible");
+      });
+    };
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
-
-  function submitContact(event) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(data.get("subject"));
-    const body = encodeURIComponent(
-      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`,
-    );
-    setFormStatus("Your email app is opening with your message.");
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-  }
 
   return (
     <>
@@ -321,7 +340,7 @@ function App() {
             <div className="hero-copy">
               <div className="availability"><span /> TIRUCHIRAPPALLI · TAMIL NADU · INDIA</div>
               <p className="hero-kicker">MECHANICAL DESIGN <span> / </span> 3D CAD MODELLING</p>
-              <h1>Vivin Lenin <span>O.</span></h1>
+              <h1>Vivin Lenin <span>O</span></h1>
               <p className="hero-statement">
                 Mechanical design <em>built for clarity, function and manufacture.</em>
               </p>
@@ -439,14 +458,24 @@ function App() {
                 </article>
               ))}
             </div>
-            <a
-              className="button button-outline design-folder-link"
-              href="https://drive.google.com/drive/folders/18sXl-cLWnMh6lISozg1Fn4GiCxkghHn6"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View design portfolio <ArrowIcon diagonal />
-            </a>
+            <div className="design-folder-links">
+              <a
+                className="button button-outline"
+                href="https://drive.google.com/drive/folders/18sXl-cLWnMh6lISozg1Fn4GiCxkghHn6"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View design portfolio <ArrowIcon diagonal />
+              </a>
+              <a
+                className="button button-outline"
+                href="https://drive.google.com/drive/folders/17PU2Yj3GF31zBW-gZH6aA7QvE7e9eNvt?usp=drive_link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View pattern folder <ArrowIcon diagonal />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -538,20 +567,12 @@ function App() {
                 <div className="contact-location"><span>LOCATION</span>Tiruchirappalli, Tamil Nadu, India</div>
               </div>
             </div>
-            <form className="contact-form glass-card" onSubmit={submitContact}>
-              <div className="form-heading"><span>START A CONVERSATION</span><span>✳</span></div>
-              <label htmlFor="name">Name</label>
-              <input id="name" name="name" autoComplete="name" placeholder="Your name" required />
-              <label htmlFor="email">Email</label>
-              <input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required />
-              <label htmlFor="subject">Subject</label>
-              <input id="subject" name="subject" placeholder="What would you like to discuss?" required />
-              <label htmlFor="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell me a little about it..." required />
-              <button className="button button-gold" type="submit">Send message <ArrowIcon diagonal /></button>
-              <p className="form-note">Opens your email app to send — no message is stored on this website.</p>
-              {formStatus && <p className="form-status" role="status">{formStatus}</p>}
-            </form>
+            <div className="contact-phone glass-card">
+              <span className="eyebrow">CONTACT NUMBER</span>
+              <h3>Call me directly</h3>
+              <a href="tel:8072519015">8072519015 <ArrowIcon diagonal /></a>
+              <p>Tap the number to call.</p>
+            </div>
           </div>
         </section>
       </main>
